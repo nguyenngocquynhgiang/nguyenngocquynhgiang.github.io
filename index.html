@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mổ xẻ Source Code VibeVoice của Microsoft</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --bg-body: #f3f4f6;
+            --bg-card: #ffffff;
+            --border: #e5e7eb;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 1rem;
+        }
+
+        p.intro {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .card.asr {
+            border-left-color: var(--accent-green);
+        }
+
+        .card.tts {
+            border-left-color: var(--accent-purple);
+        }
+
+        .card.warn {
+            border-left-color: var(--accent-orange);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Architecture Diagram Styles */
+        .diagram-container {
+            background: #fafafa;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .diagram-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Mổ xẻ Source Code VibeVoice của Microsoft: Nền tảng AI Xử lý Giọng nói Đột phá</h1>
+
+        <p class="intro">
+            Gần đây, mình đã dành thời gian nghiên cứu sâu vào mã nguồn của VibeVoice, một hệ sinh thái AI xử lý giọng
+            nói mã nguồn mở cực kỳ ấn tượng từ Microsoft. Được viết hoàn toàn bằng Python, dự án này cung cấp các mô
+            hình nền tảng cho cả hai lĩnh vực: chuyển văn bản thành giọng nói (TTS) và nhận dạng giọng nói tự động
+            (ASR).
+        </p>
+
+        <div class="diagram-container">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-muted);">Sơ đồ Luồng Xử lý VibeVoice</h3>
+
+            <!-- Hình ảnh sơ đồ đã được thêm vào đây thay cho đọan flow-box html -->
+            <img class="diagram-image" src="vibevoice_flow.png.png" alt="Sơ đồ luồng xử lý VibeVoice">
+
+        </div>
+
+        <div class="section">
+            <h2>1. Kiến trúc </h2>
+            <p>Làm sao để xử lý những đoạn âm thanh cực dài (như 60 - 90 phút) mà không bị cạn kiệt tài nguyên bộ nhớ
+                (OOM) của hệ thống, đồng thời không làm giảm chất lượng âm thanh?</p>
+            <p style="margin-bottom: 1.5rem;">Dưới đây là cơ chế hoạt động kỹ thuật chuyên sâu của hai thành phần cốt
+                lõi mà bạn đã đề cập:</p>
+
+            <div class="card-grid" style="grid-template-columns: 1fr;">
+                <div class="card">
+                    <h3 style="color: var(--primary);">1. Bộ mã hóa liên tục (Continuous Tokenizers) ở tần số 7.5 Hz
+                    </h3>
+                    <p style="margin-bottom: 1rem;">Trong xử lý âm thanh kỹ thuật số, dữ liệu thô (raw waveform) thường
+                        rất nặng và cần được chuyển đổi thành các "token" (mã thông báo) để AI có thể hiểu được. Điểm
+                        mấu chốt tạo nên hiệu năng của VibeVoice nằm ở module này:</p>
+                    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Tách bạch Ngữ nghĩa và Âm học (Semantic &
+                                Acoustic):</strong> Hệ thống sử dụng hai bộ mã hóa song song. Bộ mã hóa Semantic chuyên
+                            bóc tách ý nghĩa, từ vựng và ngữ cảnh của lời nói. Trong khi đó, bộ mã hóa Acoustic giữ
+                            nhiệm vụ lưu trữ các đặc trưng vật lý của âm thanh như cao độ, âm sắc, nhịp điệu và biểu
+                            cảm.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Tần số khung hình siêu thấp (Ultra-low frame
+                                rate):</strong> Các mô hình xử lý giọng nói thông thường thường cắt âm thanh ở tần số 50
+                            Hz hoặc 100 Hz (tức là 1 giây âm thanh tạo ra 50-100 token). VibeVoice ép giới hạn này xuống
+                            mức cực thấp: chỉ 7.5 Hz (7.5 khung hình/giây).</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Giải quyết bài toán bộ nhớ (Context Window):</strong>
+                            Nhờ việc nén mạnh tay này, hệ thống giảm thiểu triệt để số lượng token đầu vào. Kết quả thực
+                            tế là một đoạn âm thanh dài tới 60 phút có thể được nén gọn gàng vào khoảng 64.000 token.
+                            Điều này cho phép VibeVoice nạp toàn bộ một tệp âm thanh khổng lồ vào mô hình trong một lần
+                            chạy duy nhất (single-pass) thay vì phải cắt vụn dữ liệu ra.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Bảo toàn độ trung thực:</strong> Dù nén với tần số
+                            thấp, hệ thống vẫn được thiết kế để giữ nguyên độ trung thực (audio fidelity) của âm thanh
+                            gốc, tối ưu hóa đáng kể hiệu suất tính toán cho các chuỗi dữ liệu dài.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--primary);">2. Khung khuếch tán Next-token (Next-token Diffusion Framework)
+                    </h3>
+                    <p style="margin-bottom: 1rem;">Sau khi dữ liệu đã được nén thành chuỗi token ở bước 1, nó cần một
+                        hệ thống đủ thông minh để xử lý và tái tạo. VibeVoice sử dụng mô hình kết hợp (hybrid) giữa LLM
+                        và Diffusion:</p>
+                    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Bộ não LLM (Base model Qwen2.5 1.5B):</strong>
+                            VibeVoice kế thừa sức mạnh kiến trúc từ mô hình ngôn ngữ lớn Qwen2.5 với 1.5 tỷ tham số.
+                            Trong không gian xử lý, LLM sẽ đóng vai trò dự đoán các token tiếp theo (next-token
+                            prediction) giống như cách ChatGPT sinh ra văn bản. Nhờ có LLM quản lý, hệ thống nắm bắt
+                            được bức tranh toàn cảnh: ngữ cảnh văn bản (textual context) và luồng hội thoại (dialogue
+                            flow). Điều này đặc biệt quan trọng để mô hình không bị "quên" giọng của người nói hay nội
+                            dung đã đề cập ở những phút đầu tiên của đoạn ghi âm 60-90 phút.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Đầu khuếch tán (Diffusion head):</strong> Các LLM
+                            truyền thống rất giỏi trong việc xử lý các token rời rạc (như chữ viết) nhưng lại kém trong
+                            việc tạo ra dữ liệu liên tục như sóng âm thanh. Để khắc phục, VibeVoice gắn thêm một "đầu
+                            khuếch tán" (diffusion head) ở cuối chuỗi xử lý. Thay vì xuất ra các token văn bản khô khan,
+                            module khuếch tán này sẽ lấy thông tin ngữ cảnh từ LLM để vẽ lại và tái tạo các chi tiết âm
+                            thanh (acoustic details) ở độ phân giải cao. Công nghệ khuếch tán (tương tự cách Midjourney
+                            tạo ra hình ảnh) giúp âm thanh đầu ra loại bỏ được nhiễu, có độ mượt mà và chất lượng
+                            (fidelity) cực kỳ sắc nét.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                style="background: var(--primary-light); border-left: 4px solid var(--primary); padding: 1rem 1.5rem; border-radius: 4px; margin-top: 1.5rem;">
+                <strong>Tóm lại:</strong> Kiến trúc của VibeVoice là một sự kết hợp hoàn hảo về mặt kỹ thuật. Tokenizer
+                7.5 Hz đóng vai trò nén dữ liệu cực mạnh để đưa qua "nút thắt cổ chai" bộ nhớ, Qwen2.5 1.5B làm nhiệm vụ
+                duy trì luồng tư duy logic và ngữ cảnh dài hạn, còn Diffusion Head là nét cọ cuối cùng để đảm bảo âm
+                thanh khi phát ra (hoặc được nhận diện) giữ được chất lượng cao nhất có thể.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>2. Điểm sáng kỹ thuật: VibeVoice-ASR-7B</h2>
+            <p style="margin-bottom: 1.5rem;">Đi sâu vào khía cạnh kỹ thuật, VibeVoice-ASR-7B giải quyết các giới hạn cố
+                hữu của hệ thống nhận dạng giọng nói (ASR) truyền thống thông qua sự kết hợp giữa thiết kế cửa sổ ngữ
+                cảnh lớn và phương pháp học đa nhiệm. Cụ thể như sau:</p>
+
+            <div class="card-grid" style="grid-template-columns: 1fr;">
+                <div class="card asr">
+                    <h3 style="color: var(--accent-green);">1. Cơ chế Xử lý nguyên khối (Single-pass Processing) và Ngữ
+                        cảnh 64K token</h3>
+                    <ul style="padding-left: 1.5rem; margin-bottom: 0;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Vấn đề của ASR truyền thống:</strong> Các mô hình cũ
+                            thường bị giới hạn về bộ nhớ (RAM/VRAM), buộc chúng phải cắt tệp âm thanh thành nhiều đoạn
+                            ngắn (chunks) vài giây hoặc vài chục giây. Kỹ thuật này phá vỡ tính liên tục, làm mất đi
+                            "ngữ cảnh toàn cục" (global context), khiến AI dễ nhầm lẫn ai đang nói hoặc hiểu sai nghĩa
+                            của câu phụ thuộc vào câu trước đó.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Giải pháp kỹ thuật của VibeVoice:</strong> Mô hình
+                            cho phép nạp liên tục một đoạn âm thanh dài tới 60 phút vào hệ thống chỉ trong một lần chạy
+                            duy nhất (single-pass).</li>
+                        <li style="margin-bottom: 0;"><strong>Bí ẩn đằng sau:</strong> Điều này được hiện thực hóa nhờ
+                            sức mạnh của bộ mã hóa hoạt động ở tần số cực thấp (7.5 Hz) kết hợp với cửa sổ ngữ cảnh
+                            (context window) giới hạn ở mức 64.000 token. Thay vì tràn bộ nhớ, toàn bộ dữ liệu 60 phút
+                            được nén gọn vào 64K token này, giúp Mô hình Ngôn ngữ Lớn (LLM) có thể theo dõi một cách
+                            nhất quán từng người nói (speaker tracking) và duy trì sự liền mạch về mặt ngữ nghĩa
+                            (semantic coherence) xuyên suốt toàn bộ thời lượng.</li>
+                    </ul>
+                </div>
+
+                <div class="card asr">
+                    <h3 style="color: var(--accent-green);">2. Học đa nhiệm: Diarization & Timestamp (Phân tách người
+                        nói và Gán nhãn thời gian)</h3>
+                    <ul style="padding-left: 1.5rem; margin-bottom: 0;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Xử lý đồng thời (Jointly perform):</strong> Ở các hệ
+                            thống cũ, để biết ai nói câu gì vào lúc nào, bạn thường phải ghép nối 3 mô hình độc lập (một
+                            cho ASR để dịch chữ, một cho Diarization để nhận diện giọng người A/B, một để căn thời
+                            gian). Tuy nhiên, VibeVoice-ASR-7B được thiết kế để thực hiện đồng thời (jointly) cả 3 tác
+                            vụ này bên trong một cấu trúc mạng neural duy nhất.</li>
+                        <li style="margin-bottom: 0;"><strong>Cấu trúc dữ liệu đầu ra:</strong> Vì xử lý đa nhiệm, đầu
+                            ra của mô hình không phải là một chuỗi văn bản thô (raw text) mà là một cấu trúc dữ liệu
+                            minh bạch, được định dạng sẵn bao gồm: Who (Ai là người nói), When (Dấu thời gian -
+                            Timestamp), và What (Nội dung được nói). Điều này giúp các nhà phát triển loại bỏ hoàn toàn
+                            bước xử lý hậu kỳ (post-processing) phức tạp.</li>
+                    </ul>
+                </div>
+
+                <div class="card asr">
+                    <h3 style="color: var(--accent-green);">3. Khả năng Tùy chỉnh (Customization) và Suy luận
+                        (Inference) tốc độ cao</h3>
+                    <ul style="padding-left: 1.5rem; margin-bottom: 0;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Từ khóa tùy chỉnh (Customized Hotwords):</strong> Về
+                            mặt thuật toán, hệ thống cho phép người dùng cung cấp thêm các "bộ từ khóa" (như tên riêng,
+                            thuật ngữ kỹ thuật, hoặc thông tin nền) như một dạng "prompt" để định hướng (guide) quá
+                            trình nhận dạng. Việc truyền thêm ngữ cảnh này giúp mô hình ưu tiên xác suất xuất hiện của
+                            các từ khó, qua đó cải thiện độ chính xác (accuracy) một cách rõ rệt khi xử lý các nội dung
+                            thuộc lĩnh vực đặc thù (domain-specific content).</li>
+                        <li style="margin-bottom: 0;"><strong>Nền tảng đa ngôn ngữ & Tối ưu hóa:</strong> Mô hình này hỗ
+                            trợ gốc (natively multilingual) hơn 50 ngôn ngữ khác nhau. Về mặt triển khai kỹ thuật, để
+                            giải quyết bài toán tốc độ khi xử lý khối dữ liệu 64K token, VibeVoice-ASR đã hỗ trợ tích
+                            hợp với công cụ vLLM - một engine suy luận hiện đại giúp tăng tốc độ xử lý (faster
+                            inference) và tối ưu hóa bộ nhớ cấp phát. Mô hình này hiện cũng đã được tích hợp trực tiếp
+                            vào thư viện Hugging Face Transformers để các lập trình viên dễ dàng gọi mã.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3. Khả năng Tổng hợp Giọng nói (TTS) và Responsible AI</h2>
+            <p style="margin-bottom: 1.5rem;">Để đi sâu vào khía cạnh kỹ thuật của khả năng Tổng hợp Giọng nói (TTS) và
+                các biện pháp AI có trách nhiệm (Responsible AI) của dự án VibeVoice, chúng ta sẽ phân tích cách kiến
+                trúc hệ thống hiện thực hóa các thông số đột phá này, cũng như nguyên nhân kỹ thuật đằng sau quyết định
+                của Microsoft.</p>
+
+            <div class="card-grid" style="grid-template-columns: 1fr;">
+                <div class="card tts">
+                    <h3 style="color: var(--accent-purple);">1. Cơ chế kỹ thuật của VibeVoice-TTS-1.5B (Podcast 90 phút
+                        & 4 người nói)</h3>
+                    <p style="margin-bottom: 1rem;">Tạo ra một đoạn giọng nói 1-2 phút là điều bình thường, nhưng để AI
+                        tự động sinh ra một podcast dài 90 phút với 4 người nói mà không bị "lạc giọng" hay lặp từ là
+                        một thách thức kỹ thuật khổng lồ. VibeVoice giải quyết bằng các cơ chế sau:</p>
+                    <ul style="padding-left: 1.5rem; margin-bottom: 0;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Quản lý bộ nhớ với tần số nén 7.5 Hz:</strong> Tương
+                            tự như ASR, việc tạo ra 90 phút âm thanh thông thường sẽ yêu cầu hàng triệu token đầu ra,
+                            gây tràn bộ nhớ (OOM) trong quá trình sinh (generation). Nhờ bộ mã hóa âm thanh liên tục
+                            (Continuous Tokenizers) nén dữ liệu ở tần số cực thấp 7.5 Hz, LLM có thể dễ dàng sinh ra
+                            toàn bộ chuỗi token cho 90 phút hội thoại trong một lần chạy duy nhất (single-pass).</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Duy trì tính nhất quán của người nói (Speaker
+                                Consistency):</strong> Trong một cuộc hội thoại 4 người, LLM (đóng vai trò như bộ não
+                            điều phối) sẽ theo dõi các vector đặc trưng (speaker embeddings) của từng nhân vật. Khi
+                            chuyển luân phiên các lượt lời (turn-taking), LLM biết chính xác đoạn văn bản tiếp theo
+                            thuộc về nhân vật nào và truyền tham số ngữ cảnh tương ứng cho "đầu khuếch tán" (diffusion
+                            head).</li>
+                        <li style="margin-bottom: 0;"><strong>Bảo toàn biểu cảm (Expressive Speech):</strong> Đầu khuếch
+                            tán không chỉ tạo ra âm thanh chuẩn xác mà còn vẽ ra các chi tiết âm thanh có độ phân giải
+                            cao (high-fidelity acoustic details). Nó dự đoán những thay đổi vi mô trong cao độ, nhịp thở
+                            và cảm xúc dựa trên ngữ cảnh văn bản, giúp âm thanh phát ra có tính "người" hơn thay vì đều
+                            đều như robot.</li>
+                    </ul>
+                </div>
+
+                <div class="card tts">
+                    <h3 style="color: var(--accent-purple);">2. Tối ưu hóa cho VibeVoice-Realtime-0.5B (Độ trễ 300ms)
+                    </h3>
+                    <p style="margin-bottom: 1rem;">Tác vụ Streaming (thời gian thực) đòi hỏi một kiến trúc hoàn toàn
+                        khác biệt so với việc sinh ra tệp 90 phút (xử lý offline).</p>
+                    <ul style="padding-left: 1.5rem; margin-bottom: 0;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Thu gọn tham số mạng Neural
+                                (Deployment-friendly):</strong> Mô hình này được "ép cân" xuống chỉ còn 0.5 tỷ tham số
+                            (0.5B). Trọng lượng nhẹ giúp giảm thiểu tối đa thời gian tính toán qua các lớp mạng (forward
+                            pass) trong quá trình suy luận.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Xử lý luồng dữ liệu bất đồng bộ (Streaming Text
+                                Input):</strong> Thay vì đợi toàn bộ kịch bản văn bản được nạp xong rồi mới xử lý, mô
+                            hình được thiết kế để nhận các "chunk" văn bản (vài từ hoặc vài câu) liên tục truyền đến.
+                        </li>
+                        <li style="margin-bottom: 0;"><strong>First Audible Latency cực thấp:</strong> Thuật toán được
+                            tinh chỉnh để ngay khi nhận đủ lượng ngữ cảnh tối thiểu của những từ đầu tiên, hệ thống đã
+                            bắt đầu quá trình tổng hợp và đẩy âm thanh ra loa. Độ trễ từ lúc nhập ký tự đến khi nghe
+                            được âm thanh đầu tiên bị ép xuống chỉ còn ~300 mili-giây. Mô hình này đủ sức tạo ra các
+                            luồng giọng nói liên tục lên tới 10 phút.</li>
+                    </ul>
+                </div>
+
+                <div class="card warn">
+                    <h3 style="color: var(--accent-orange);">3. Responsible AI: Động thái phòng ngừa Deepfake từ góc
+                        nhìn kỹ thuật</h3>
+                    <p style="margin-bottom: 1rem;">Sức mạnh của công nghệ "Khuếch tán" (Diffusion) mang lại chất lượng
+                        âm thanh xuất sắc, nhưng đồng thời tạo ra một lỗ hổng an ninh nghiêm trọng.</p>
+                    <ul style="padding-left: 1.5rem; margin-bottom: 0;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Rủi ro từ High-Fidelity Audio:</strong> Vì âm thanh
+                            đầu ra của VibeVoice có độ trung thực quá cao, nó có thể dễ dàng bị lạm dụng để tạo ra các
+                            bản sao giọng nói (Deepfake) cực kỳ thuyết phục nhằm mục đích lừa đảo, giả mạo danh tính
+                            hoặc phát tán thông tin sai lệch (disinformation).</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Nguyên tắc AI có trách nhiệm (Responsible
+                                AI):</strong> Microsoft đã phát hiện ra các trường hợp người dùng lạm dụng công cụ này
+                            đi ngược lại với mục đích nghiên cứu ban đầu.</li>
+                        <li style="margin-bottom: 0;"><strong>Biện pháp kỹ thuật - Tạo "rào cản ma sát" (Technical
+                                Friction):</strong> Vào ngày 05/09/2025, Microsoft đã chính thức xóa bỏ toàn bộ mã nguồn
+                            thực thi phần TTS ra khỏi kho lưu trữ (repository). Về mặt kỹ thuật, hành động này phá vỡ
+                            luồng cài đặt và chạy tự động (1-click generation pipeline). Những kẻ xấu muốn sử dụng công
+                            cụ này để tạo deepfake sẽ không có sẵn script để chạy trực tiếp. Điều này ép những ai muốn
+                            sử dụng phải có kiến thức kỹ thuật sâu (như các nhà nghiên cứu) để tự viết lại mã thực thi
+                            từ các tệp trọng số (weights), qua đó giảm thiểu đáng kể nguy cơ phát tán mã độc hại trên
+                            diện rộng. Hãng cũng nhấn mạnh việc sử dụng nội dung do AI tạo ra phải tuân thủ pháp luật và
+                            người dùng phải minh bạch dán nhãn cho các nội dung này.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4. Tiềm năng tích hợp và Khuyến cáo</h2>
+            <p>Luồng xử lý ASR của VibeVoice hiện đã có mặt trên <strong>Hugging Face Transformers</strong> và hỗ trợ
+                chạy trên engine <strong>vLLM</strong> để tăng tốc độ suy luận.</p>
+            <div
+                style="background: #fee2e2; border-left: 4px solid #ef4444; padding: 1rem 1.5rem; border-radius: 4px; margin-top: 1rem;">
+                <strong style="color: #b91c1c;">Khuyến cáo từ Microsoft:</strong> Hệ thống này hiện chỉ dành cho mục
+                đích R&D. Việc mô hình có thể kế thừa thiên kiến từ LLM gốc và khả năng tạo giọng nói chất lượng cao
+                tiềm ẩn nhiều rủi ro về đạo đức, do đó chưa được khuyến nghị cho môi trường thương mại thực tế.
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
